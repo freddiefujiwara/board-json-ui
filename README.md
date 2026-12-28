@@ -2,7 +2,28 @@
 
 UI skills make Board JSON. Faceboard and Whiteboard can draw the same Board JSON.
 
-This project starts with a test for one skill: a list of appointments.
+## Use the library
+
+Use Node.js 24 or later.
+
+```sh
+npm install board-json-ui
+```
+
+```js
+import { buildKpiPanel } from 'board-json-ui';
+
+const [board] = buildKpiPanel({
+  title: 'Today’s weather (sample)',
+  primary: { label: 'Temperature', value: 18, unit: '℃', icon: 'sun' },
+  secondary: [{ label: 'Rain chance', value: 10, unit: '%' }]
+});
+```
+
+The library builds Board JSON from your data. It does not run a language model.
+It exports six builders: buildKpiPanel, buildComparison, buildTimeSeries,
+buildNumericTable, buildProcess, and buildGantt. Each builder returns an array
+of Board JSON pages. The local model is only used for development tests.
 
 ## Run the test
 
@@ -152,3 +173,7 @@ npm run poc:comparison
 Tests check proportional geometry, five or six regular axis ticks, zero values, large
 numbers, Japanese text, explicit highlighting, and the CLI. CPU model evaluation
 checks exact preservation of supplied fields and values.
+
+## License
+
+[MIT](LICENSE).
