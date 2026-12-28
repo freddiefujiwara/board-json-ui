@@ -1,0 +1,4 @@
+[
+ {"id":"weather","input":{"title":"Sample weather","subtitle":"Invented forecast","primary":{"label":"Temperature","value":"18","unit":"°C","condition":"Sunny","note":"Sample at noon","icon":"sun"},"secondary":[{"label":"Humidity","value":"41","unit":"%"},{"label":"Wind","value":"6","unit":"km/h"}],"actions":[{"label":"Plan","detail":"Enjoy an outdoor break"},{"label":"Check","detail":"Review sample forecast"}]}},
+ {"id":"business","input":{"title":"Sample orders","primary":{"label":"Orders","value":"216","unit":"orders"},"secondary":[{"label":"Returns","value":"3","unit":"orders"}],"actions":[]}}
+]
