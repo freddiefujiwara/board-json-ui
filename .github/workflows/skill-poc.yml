@@ -1,0 +1,61 @@
+name: Local LLM skill POC
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - SKILL.md
+      - fixtures/**
+      - test/**
+      - validation.mjs
+      - poc.mjs
+      - package.json
+      - package-lock.json
+      - fetch-model.sh
+      - .github/workflows/skill-poc.yml
+  push:
+    branches: [main]
+    paths:
+      - SKILL.md
+      - fixtures/**
+      - test/**
+      - validation.mjs
+      - poc.mjs
+      - package.json
+      - package-lock.json
+      - fetch-model.sh
+      - .github/workflows/skill-poc.yml
+permissions:
+  contents: read
+concurrency:
+  group: board-skill-poc-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  cpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BOARD_CPU_THREADS: "4"
+      BOARD_REPEATS: "2"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24.24.0"
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - name: Cache pinned public model weights
+        uses: actions/cache@v5
+        with:
+          path: models/qwen2.5-1.5b-instruct-q4_k_m.gguf
+          key: qwen2.5-1.5b-6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e
+      - run: bash fetch-model.sh
+      - run: npm run poc
+      - name: Upload metrics and raw outputs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: skill-poc-results
+          path: results/
+          if-no-files-found: warn
+          retention-days: 7
