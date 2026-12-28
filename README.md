@@ -85,3 +85,20 @@ npm run poc:process
 The fake fixtures test input preservation, schema 1, geometry, colors and
 contrast, arrow count and positioning, and Japanese text layout. The model test
 saves raw input and generated boards in `results/process-flow/`.
+
+## Time series
+
+The `skills/time-series/SKILL.md` skill presents a conclusion, time-series
+evidence, supplied insights and next actions. Dates use true elapsed time.
+A deterministic antialiased transparent PNG draws straight segments and round
+markers in Board JSON schema 1. Five y-axis grid lines cover constant and
+negative values as well as ordinary values. All sample data is invented.
+
+```sh
+node skills/time-series/scripts/build.mjs < input.json
+npm run poc:time
+```
+
+The tests check exact data, date and value geometry, raster alpha and colors,
+layout, Japanese wrapping, invalid inputs, and the CLI. CPU model output and
+generated boards are saved in `results/time-series/`.
