@@ -1,0 +1,21 @@
+[
+  {
+    "id": "three",
+    "appointments": [
+      {"time": "09:15", "name": "Mika", "service": "Cut"},
+      {"time": "10:40", "name": "Ken", "service": "Color"},
+      {"time": "13:05", "name": "Aya", "service": "Wash"}
+    ]
+  },
+  {
+    "id": "two",
+    "appointments": [
+      {"time": "08:30", "name": "Noah", "service": "Massage"},
+      {"time": "16:20", "name": "Lina", "service": "Yoga"}
+    ]
+  },
+  {
+    "id": "empty",
+    "appointments": []
+  }
+]
