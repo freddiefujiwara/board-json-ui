@@ -1,0 +1,4 @@
+[
+ {"id":"two","input":{"title":"Sample process","steps":[{"title":"Choose","detail":"Select a color","highlight":false},{"title":"Check","detail":"Check the sample","highlight":true}]}},
+ {"id":"five","input":{"title":"Sample workshop","steps":[{"title":"Gather","detail":"Collect paper","highlight":false},{"title":"Fold","detail":"Fold paper","highlight":false},{"title":"Draw","detail":"Draw a line","highlight":false},{"title":"Cut","detail":"Cut the paper","highlight":false},{"title":"Finish","detail":"Display the result","highlight":false}]}}
+]

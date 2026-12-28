@@ -69,3 +69,19 @@ npm run poc:gantt
 The Gantt tests use fake data. They check the model input, the chart data, the
 progress, and the time and color of each bar. They also check the Board JSON.
 The test saves raw model input and chart pages in `results/progress-gantt/`.
+
+## Process flow
+
+The `skills/process-flow/SKILL.md` skill makes a sequential process diagram
+with two to five equal grayish-blue cards and geometric arrows. Explicitly
+requested emphasis is independent of progress status. The deterministic
+builder wraps text without losing data and supports reusing the process row.
+
+```sh
+node skills/process-flow/scripts/build.mjs < input.json
+npm run poc:process
+```
+
+The fake fixtures test input preservation, schema 1, geometry, colors and
+contrast, arrow count and positioning, and Japanese text layout. The model test
+saves raw input and generated boards in `results/process-flow/`.

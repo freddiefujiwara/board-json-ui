@@ -33,6 +33,8 @@ jobs:
             script: poc
           - skill: progress-gantt
             script: poc:gantt
+          - skill: process-flow
+            script: poc:process
     env:
       BOARD_CPU_THREADS: "4"
       BOARD_REPEATS: "2"
