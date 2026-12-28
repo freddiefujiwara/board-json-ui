@@ -10,10 +10,29 @@ concurrency:
   group: board-skill-poc-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  skill-tests:
-    name: skill-tests
+  unit-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24.24.0"
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm test
+  skill-eval:
+    name: skill-eval (${{ matrix.skill }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - skill: reservation-board
+            script: poc
+          - skill: progress-gantt
+            script: poc:gantt
     env:
       BOARD_CPU_THREADS: "4"
       BOARD_REPEATS: "2"
@@ -24,23 +43,32 @@ jobs:
           node-version: "24.24.0"
           cache: npm
       - run: npm ci --ignore-scripts
-      - run: npm test
       - name: Cache pinned public model weights
         uses: actions/cache@v5
         with:
           path: models/qwen2.5-1.5b-instruct-q4_k_m.gguf
           key: qwen2.5-1.5b-6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e
       - run: bash fetch-model.sh
-      - run: npm run poc
-      - run: npm run poc:gantt
+      - run: npm run ${{ matrix.script }}
       - name: Upload metrics and raw outputs
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: skill-poc-results
+          name: skill-results-${{ matrix.skill }}
           path: results/
           if-no-files-found: warn
           retention-days: 7
+  skill-tests:
+    name: skill-tests
+    needs: [unit-tests, skill-eval]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check all skill results
+        env:
+          UNIT_RESULT: ${{ needs.unit-tests.result }}
+          SKILL_RESULT: ${{ needs.skill-eval.result }}
+        run: test "$UNIT_RESULT" = success && test "$SKILL_RESULT" = success
   # Keep the old required check until the ruleset points at skill-tests.
   cpu:
     needs: skill-tests
