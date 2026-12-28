@@ -173,3 +173,7 @@ npm run poc:comparison
 Tests check proportional geometry, five or six regular axis ticks, zero values, large
 numbers, Japanese text, explicit highlighting, and the CLI. CPU model evaluation
 checks exact preservation of supplied fields and values.
+
+## License
+
+[MIT](LICENSE).

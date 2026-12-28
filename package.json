@@ -27,7 +27,8 @@
     "index.mjs",
     "skills",
     "SKILL.md",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "devDependencies": {
     "node-llama-cpp": "3.22.5"
@@ -39,5 +40,6 @@
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
-  }
+  },
+  "license": "MIT"
 }
