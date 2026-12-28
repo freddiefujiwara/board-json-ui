@@ -135,3 +135,20 @@ npm run poc:table
 The tests check exact data, alignment, highlights, geometry, object capacity,
 and the CLI. CPU model evaluation constrains the supplied field shape and item
 counts, not the values, and checks raw output against supplied data.
+
+## Item comparison
+
+The `skills/item-comparison/SKILL.md` skill creates an editable horizontal
+bar chart comparing two to six categories. Bars use a common zero-based scale;
+exact formatted values and units appear just beyond bar ends. Highlighting is
+explicit, not inferred. Optional pale cards show supplied insights and next
+actions. All fixtures use invented data.
+
+```sh
+node skills/item-comparison/scripts/build.mjs < input.json
+npm run poc:comparison
+```
+
+Tests check proportional geometry, five or six regular axis ticks, zero values, large
+numbers, Japanese text, explicit highlighting, and the CLI. CPU model evaluation
+checks exact preservation of supplied fields and values.
