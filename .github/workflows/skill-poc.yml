@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - SKILL.md
+      - skills/**
+      - gantt-poc.mjs
       - fixtures/**
       - test/**
       - validation.mjs
@@ -16,6 +18,8 @@ on:
     branches: [main]
     paths:
       - SKILL.md
+      - skills/**
+      - gantt-poc.mjs
       - fixtures/**
       - test/**
       - validation.mjs
@@ -51,6 +55,7 @@ jobs:
           key: qwen2.5-1.5b-6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e
       - run: bash fetch-model.sh
       - run: npm run poc
+      - run: npm run poc:gantt
       - name: Upload metrics and raw outputs
         if: always()
         uses: actions/upload-artifact@v7

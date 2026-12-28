@@ -50,3 +50,22 @@ Actions runs the same test on a Linux CPU runner. The workflow caches the model 
 Standard GitHub runners are free for public repositories. Model downloads and GitHub caches still have limits.
 
 This is a test only. It does not add a language model to Faceboard or Whiteboard.
+
+## Progress Gantt
+
+The `skills/progress-gantt/SKILL.md` skill makes a progress chart.
+It uses a grayish blue theme. Done, active, and pending tasks have different colors.
+The NOW line shows the current hour. It does not change the task status.
+
+The model reads the skill and makes the input JSON. A small script makes the
+Board JSON pages. The script does the math and keeps the layout the same.
+It does not use an API key.
+
+```sh
+node skills/progress-gantt/scripts/build.mjs < input.json
+npm run poc:gantt
+```
+
+The Gantt tests use fake data. They check the model input, the chart data, the
+progress, and the time and color of each bar. They also check the Board JSON.
+The test saves raw model input and chart pages in `results/progress-gantt/`.
