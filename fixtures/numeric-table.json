@@ -1,0 +1,4 @@
+[
+ {"id":"business","input":{"title":"月次業績｜6項目中4項目が目標達成","subtitle":"架空の月次データ","columns":[{"label":"指標","type":"text"},{"label":"目標","type":"number"},{"label":"実績","type":"number"},{"label":"達成率","type":"number"}],"rows":[["売上（万円）","1,200","1,260","105%"],["新規契約（件）","40","36","90%"],["見積提出（件）","80","92","115%"],["有効商談（件）","100","95","95%"],["問い合わせ（件）","200","220","110%"],["フォローアップ（件）","50","50","100%"]],"highlights":[{"row":1,"column":3},{"row":3,"column":3}],"insight":"新規契約・有効商談の2項目が目標未達。","action":"商談から契約への転換率を検証・改善する。","footer":"達成率 = 実績 ÷ 目標 × 100"}},
+ {"id":"sample","input":{"title":"Sample inventory","columns":[{"label":"Item","type":"text"},{"label":"Quantity","type":"number"},{"label":"Price","type":"number"}],"rows":[["Paper","11","$1,200.00"],["Pens","40","$12.50"],["Folders","3","$2.00"]]}}
+]
