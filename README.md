@@ -118,3 +118,20 @@ npm run poc:kpi
 
 The tests check exact data preservation, card geometry, optional fields, icons,
 Japanese labels, invalid input, and the CLI. All examples use invented data.
+
+## Numeric table
+
+The `skills/numeric-table/SKILL.md` skill makes an editable conclusion-first
+numeric table with 2–5 columns, up to six rows subject to the object limit, and
+optional insights and actions. Numbers and their column headings share a
+common right edge using deterministic Arial-compatible font advances. Explicit
+highlights use dark grayish blue; all examples use invented data.
+
+```sh
+node skills/numeric-table/scripts/build.mjs < input.json
+npm run poc:table
+```
+
+The tests check exact data, alignment, highlights, geometry, object capacity,
+and the CLI. CPU model evaluation constrains the supplied field shape and item
+counts, not the values, and checks raw output against supplied data.

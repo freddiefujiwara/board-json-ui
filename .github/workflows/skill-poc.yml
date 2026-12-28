@@ -39,6 +39,8 @@ jobs:
             script: poc:time
           - skill: kpi-panel
             script: poc:kpi
+          - skill: numeric-table
+            script: poc:table
     env:
       BOARD_CPU_THREADS: "4"
       BOARD_REPEATS: "2"
