@@ -24,11 +24,11 @@ jobs:
       - name: Test the packed runtime package
         shell: bash
         run: |
-          npm pack --pack-destination "$RUNNER_TEMP"
+          PACKAGE_FILE="$(npm pack --pack-destination "$RUNNER_TEMP" --json | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8"))[0].filename')"
           mkdir -p "$RUNNER_TEMP/board-json-ui-consumer"
           cd "$RUNNER_TEMP/board-json-ui-consumer"
           npm init -y
-          npm install --omit=dev --ignore-scripts "$RUNNER_TEMP/board-json-ui-1.0.0.tgz"
+          npm install --omit=dev --ignore-scripts "$RUNNER_TEMP/$PACKAGE_FILE"
           node --input-type=module -e "import { buildKpiPanel } from 'board-json-ui'; const [board] = buildKpiPanel({title:'Sample',primary:{label:'Temperature',value:18,unit:'℃'},secondary:[{label:'Rain chance',value:10,unit:'%'}]}); if (board.schema !== 1) process.exit(1);"
           test ! -d node_modules/node-llama-cpp
   skill-eval:
