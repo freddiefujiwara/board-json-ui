@@ -102,3 +102,19 @@ npm run poc:time
 The tests check exact data, date and value geometry, raster alpha and colors,
 layout, Japanese wrapping, invalid inputs, and the CLI. CPU model output and
 generated boards are saved in `results/time-series/`.
+
+## Conclusion and KPI
+
+The `skills/kpi-panel/SKILL.md` skill makes a conclusion-first slide with
+one primary metric, one or two secondary metrics, and optional action cards.
+It preserves supplied values and units, supports explicitly requested original
+monochrome icons, and fits labels to the deterministic card layout. Icons use
+three-times-resolution transparent PNGs for schema 1 compatibility.
+
+```sh
+node skills/kpi-panel/scripts/build.mjs < input.json
+npm run poc:kpi
+```
+
+The tests check exact data preservation, card geometry, optional fields, icons,
+Japanese labels, invalid input, and the CLI. All examples use invented data.
