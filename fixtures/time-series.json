@@ -1,0 +1,4 @@
+[
+ {"id":"orders","input":{"title":"Orders increased","heading":"Orders","unit":"orders","points":[{"date":"2024-01-01","value":12},{"date":"2024-01-04","value":15},{"date":"2024-01-15","value":22}],"insights":["Orders rose"],"actions":["Check stock"]}},
+ {"id":"constant","input":{"title":"Time stayed stable","heading":"Response time","unit":"ms","points":[{"date":"2024-02-01","value":10},{"date":"2024-02-10","value":10}],"insights":["No change"],"actions":["Keep monitoring"]}}
+]
