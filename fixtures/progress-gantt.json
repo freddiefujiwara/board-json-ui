@@ -1,0 +1,14 @@
+[
+  {
+    "id":"mixed",
+    "input":{"title":"Sample project","hours":14,"now":8,"tasks":[
+      {"label":"Design","owner":"A","start":0,"end":6,"status":"complete","count":12},
+      {"label":"Review","owner":"B","start":6,"end":9,"status":"in progress","count":3},
+      {"label":"Release","owner":"C","start":9,"end":14,"status":"not started","count":5}
+    ]}
+  },
+  {
+    "id":"empty",
+    "input":{"title":"New project","hours":10,"now":0,"tasks":[]}
+  }
+]
