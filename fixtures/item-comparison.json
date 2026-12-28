@@ -1,0 +1,55 @@
+[
+  {
+    "id": "salon",
+    "input": {
+      "title": "Sample salon bookings",
+      "subtitle": "Invented menu data",
+      "unit": "件",
+      "items": [
+        {
+          "label": "カット",
+          "value": 48,
+          "highlight": true
+        },
+        {
+          "label": "カラー",
+          "value": 31,
+          "highlight": false
+        },
+        {
+          "label": "トリートメント",
+          "value": 16,
+          "highlight": false
+        },
+        {
+          "label": "ヘッドスパ",
+          "value": 8,
+          "highlight": false
+        }
+      ],
+      "insight": "Sample bookings vary by menu.",
+      "action": "Review appointment availability."
+    }
+  },
+  {
+    "id": "costs",
+    "input": {
+      "title": "Sample materials",
+      "unit": "円",
+      "items": [
+        {
+          "label": "Paper",
+          "value": "1,200"
+        },
+        {
+          "label": "Pens",
+          "value": "0"
+        },
+        {
+          "label": "Folders",
+          "value": "800"
+        }
+      ]
+    }
+  }
+]
